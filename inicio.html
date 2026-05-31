@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🌷 Carta para Mamá - Día de las Madres 🌷</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fef5f7 0%, #ffeef2 100%);
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+            position: relative;
+        }
+
+        /* Corazones decorativos de fondo (muy suaves, solo estética) */
+        .bg-floating {
+            position: fixed;
+            font-size: 1.6rem;
+            color: rgba(255, 120, 150, 0.12);
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp 18s infinite linear;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Contenedor principal centrado */
+        .main-container {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Encabezado bonito */
+        .hero {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.4rem;
+            background: linear-gradient(135deg, #c73b5e, #e6879e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 12px rgba(199, 59, 94, 0.15);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero h1 i {
+            font-size: 2.8rem;
+            color: #e65c7e;
+            animation: latido 1.4s infinite ease;
+        }
+
+        @keyframes latido {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .sub-header {
+            background: #ffe3ea;
+            display: inline-block;
+            padding: 8px 28px;
+            border-radius: 60px;
+            margin-top: 12px;
+            font-weight: 500;
+            color: #aa4c6e;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px #ffcdda;
+            letter-spacing: 1px;
+        }
+
+        /* TARJETA DE LA CARTA (principal) */
+        .card-container {
+            background: #fffcf9;
+            border-radius: 64px;
+            box-shadow: 0 30px 45px rgba(128, 48, 72, 0.2);
+            width: 100%;
+            max-width: 750px;
+            margin: 10px auto;
+            transition: all 0.3s ease;
+            border: 1px solid #ffdfe8;
+            overflow: hidden;
+        }
+
+        .carta-interior {
+            padding: 40px 35px;
+            background: #ffffff;
+            border-radius: 64px;
+            background-image: radial-gradient(circle at 10% 20%, rgba(255, 220, 230, 0.3) 1.5px, transparent 1.5px);
+            background-size: 22px 22px;
+        }
+
+        /* Sello o detalle */
+        .carta-header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px dashed #ffccd8;
+            padding-bottom: 16px;
+        }
+
+        .carta-header i {
+            font-size: 2.5rem;
+            background: #ffeef3;
+            padding: 15px;
+            border-radius: 70px;
+            color: #e65c7e;
+            box-shadow: 0 5px 12px #ffd0dc;
+        }
+
+        .carta-header h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.3rem;
+            color: #b5476b;
+            margin-top: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* Área del mensaje dinámico */
+        .mensaje-contenedor {
+            min-height: 320px;
+            background: #fffdfb;
+            border-radius: 48px;
+            padding: 28px 30px;
+            margin: 15px 0 10px;
+            box-shadow: inset 0 1px 4px #ffe2ec, 0 8px 18px rgba(0, 0, 0, 0.02);
+            transition: transform 0.2s;
+        }
+
+        .mensaje-texto {
+            font-family: 'Cormorant Garamond', 'Quicksand', serif;
+            font-size: 1.25rem;
+            line-height: 1.65;
+            color: #2c1e24;
+            font-weight: 500;
+            white-space: pre-wrap;
+            text-align: left;
+        }
+
+        .firma {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            text-align: right;
+            color: #cf6390;
+            margin-top: 24px;
+            padding-top: 12px;
+            border-top: 2px dotted #ffc2d2;
+        }
+
+        /* Botón interactivo */
+        .btn-nuevo-mensaje {
+            background: linear-gradient(95deg, #ff9bb5, #ff809e);
+            border: none;
+            padding: 14px 22px;
+            border-radius: 80px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            width: 100%;
+            font-family: 'Quicksand', sans-serif;
+            letter-spacing: 0.5px;
+            box-shadow: 0 8px 18px rgba(231, 76, 109, 0.3);
+            margin-top: 12px;
+        }
+
+        .btn-nuevo-mensaje:hover {
+            background: linear-gradient(95deg, #ff87a8, #ff6c8e);
+            transform: scale(0.98);
+            box-shadow: 0 5px 14px #ff96b2;
+        }
+
+        .btn-nuevo-mensaje:active {
+            transform: scale(0.96);
+        }
+
+        /* instrucción sutil */
+        .instruccion {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #b86383;
+            background: #fff0f5;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 50px;
+            width: auto;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.75rem;
+            color: #bf6c89;
+            background: #ffeef4;
+            padding: 8px 28px;
+            border-radius: 60px;
+            font-weight: 500;
+        }
+
+        /* Animación sutil al cambiar mensaje */
+        @keyframes fadeSlide {
+            0% { opacity: 0; transform: translateY(6px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .mensaje-texto {
+            animation: fadeSlide 0.35s ease-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 650px) {
+            .carta-interior {
+                padding: 25px 20px;
+            }
+            .mensaje-contenedor {
+                padding: 20px 18px;
+                min-height: 280px;
+            }
+            .mensaje-texto {
+                font-size: 1.05rem;
+            }
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+        }
+
+        /* Decoración floral pequeña (solo estética, sin animales) */
+        .flor-deco {
+            position: absolute;
+            font-size: 1.6rem;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Fondo con corazones y pequeñas flores decorativas -->
+<div id="floatingElements"></div>
+
+<div class="main-container">
+    <div class="hero">
+        <h1>
+            <i class="fas fa-heart"></i> 
+            Para mi mamiiii
+            <i class="fas fa-heart"></i>
+        </h1>
+        <div class="sub-header" Con todo el amor de tu hija </div>
+    </div>
+
+    <div class="card-container">
+        <div class="carta-interior">
+            <div class="carta-header">
+                <i class="fas fa-envelope-open-text"></i>
+                <h2>Cartas que me salieron del alma</h2>
+                <div class="instruccion" style="margin-top: 12px; background: #ffe8ef;">
+                    <i class="fas fa-hand-pointer"></i> Toca el botón o haz doble clic en la carta para leer otro mensaje
+                </div>
+            </div>
+
+            <div class="mensaje-contenedor" id="cartaWrapper">
+                <div class="mensaje-texto" id="cartaDinamica">
+                    Querida mamiii,<br><br>
+                    Hoy quiero recordarte lo especial que eres para mí. Eres mi primer amor, mi refugio y mi mayor inspiración. 
+                    Gracias por cada abrazo que curasj, por cada palabra que levanta y por cada sacrificio silencioso. 
+                    Eres el pilar de mi vida y cada día agradezco tenerte a mi lado. 
+                    Te amo con todo mi corazón, hoy y siempre. 🌷✨
+                </div>
+                <div class="firma">
+                    Con amor infinito, tu hija, la mejol obvio osea yo la q la prende 💕
+                </div>
+            </div>
+
+            <button class="btn-nuevo-mensaje" id="btnCambiarCarta">
+                <i class="fas fa-feather-alt"></i>  Nueva carta especial  <i class="fas fa-star-of-life"></i>
+            </button>
+            <div style="text-align: center; margin-top: 18px;">
+                <span class="instruccion"><i class="fas fa-double-click"></i> Doble clic en la carta también cambia el mensaje</span>
+            </div>
+        </div>
+    </div>
+    <footer>
+        🌸 Feliz Día de las Madres - Eres la luz que guía mis días 🌸
+    </footer>
+</div>
+
+<script>
+    // ---------- BIBLIOTECA DE MENSAJES BONITOS (desde la perspectiva de la hija) ----------
+    const mensajesParaMama = [
+        "Querida mamiii, 🌷\n\nEres el ejemplo más hermoso de fortaleza y dulzura, gracias por cada enseñanza, por cada noche de desvelo y cada sonrisa compartida.Espero que este día te llene de la misma alegría que tú me das a diario. Te llevo siempre en mi corazón.\n\nCon todo mi cariño, tu hija la q la prende.",
+        
+        "Mama \n\nNo hay palabras suficientes para agradecerte todo lo que haces por mí. Eres mi confidente, contigo he aprendido que el amor incondicional existe y se construye con pequeños detalles. Gracias por estar siempre presente, Te amo más de lo que imaginas.\n\nSiempre para ti.",
+        
+        "Para la mujer más maravillosa que conozco, \n\nCada día me inspiras a ser mejor persona. Eres mi hogar, mi lugar seguro. te deseo toda la felicidad del mundo. Gracias por existir.\n\nCon amor eterno, tu hija.",
+        
+        "Mami linda, 💗\n\n Tu sonrisa ilumina hasta los días grises. Gracias por escucharme, por comprenderme y por amarme tal como soy. Este día es solo un pequeño recordatorio de lo invaluable que eres. Te admiro, te respeto y te amo con toda el alma.\n\nSiempre cerca de ti, tu hija.",
+        
+        "A la reina de mi corazón 👑🌸:\n\nHoy, quiero decirte que cada logro mío tiene tu nombre grabado. Tus abrazos son mi medicina favorita y tus palabras. Gracias por cada desvelo, por cada comida hecha con amor y por cada te amo que nunca falta. Eres perfecta tal como eres.\n\nCon todo mi amor, tu hija.",
+                                
+      ];
+
+    let indiceActual = 0;
+    const cartaElemento = document.getElementById('cartaDinamica');
+    const btnCambiar = document.getElementById('btnCambiarCarta');
+    const cartaWrapper = document.getElementById('cartaWrapper');
+    const firmaElemento = document.querySelector('.firma'); // mantenemos la firma fija pero podemos refrescar si se desea
+    // La firma se mantiene igual: "Con amor infinito, tu hija 💕" es genérico y cariñoso, no hace falta cambiarlo.
+    // Pero si quieres mantener la misma firma personalizada, no la modificamos.
+    
+    // Función para actualizar el mensaje
+    function actualizarCarta() {
+        let mensajeCompleto = mensajesParaMama[indiceActual];
+        // Convertir saltos de línea a <br> para HTML
+        let mensajeHTML = mensajeCompleto.replace(/\n/g, '<br>');
+        cartaElemento.innerHTML = mensajeHTML;
+        
+        // Animación suave: pequeño efecto de aparición
+        cartaElemento.style.animation = 'none';
+        cartaElemento.offsetHeight; // forzar reflow
+        cartaElemento.style.animation = 'fadeSlide 0.35s ease-out';
+        
+        // Efecto en el contenedor
+        if (cartaWrapper) {
+            cartaWrapper.style.transform = "scale(1.01)";
+            setTimeout(() => {
+                if (cartaWrapper) cartaWrapper.style.transform = "";
+            }, 180);
+        }
+        
+        // También mostrar un pequeño toast o notificación elegante (opcional, sin animales)
+        mostrarNotificacion("💖 Un nuevo mensaje para ti, mamá 💖");
+    }
+    
+    // Función para cambiar al siguiente mensaje
+    function siguienteMensaje() {
+        indiceActual = (indiceActual + 1) % mensajesParaMama.length;
+        actualizarCarta();
+    }
+    
+    // Notificación sutil tipo toast (sin ningún animal ni emoji de perro)
+    let notifTimeout = null;
+    function mostrarNotificacion(mensaje) {
+        // Creamos un toast dinámico si no existe, o reutilizamos
+        let toast = document.getElementById('toastSuave');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'toastSuave';
+            toast.style.position = 'fixed';
+            toast.style.bottom = '30px';
+            toast.style.left = '50%';
+            toast.style.transform = 'translateX(-50%) scale(0.9)';
+            toast.style.backgroundColor = '#fff5f8';
+            toast.style.backdropFilter = 'blur(10px)';
+            toast.style.borderLeft = '6px solid #ff6f91';
+            toast.style.padding = '12px 24px';
+            toast.style.borderRadius = '60px';
+            toast.style.fontWeight = '600';
+            toast.style.fontSize = '0.95rem';
+            toast.style.color = '#bc4e72';
+            toast.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+            toast.style.zIndex = '1000';
+            toast.style.opacity = '0';
+            toast.style.transition = 'opacity 0.25s, transform 0.2s';
+            toast.style.pointerEvents = 'none';
+            toast.style.fontFamily = 'Quicksand, sans-serif';
+            toast.style.display = 'flex';
+            toast.style.alignItems = 'center';
+            toast.style.gap = '10px';
+            document.body.appendChild(toast);
+        }
+        toast.innerHTML = `<i class="fas fa-heart" style="color:#ff6f91;"></i> <span>${mensaje}</span>`;
+        toast.classList.add('show');
+        toast.style.opacity = '1';
+        toast.style.transform = 'translateX(-50%) scale(1)';
+        if (notifTimeout) clearTimeout(notifTimeout);
+        notifTimeout = setTimeout(() => {
+            if (toast) {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-50%) scale(0.9)';
+            }
+        }, 2400);
+    }
+    
+    // Eventos: botón y doble clic en el contenedor de la carta
+    if (btnCambiar) {
+        btnCambiar.addEventListener('click', siguienteMensaje);
+    }
+    
+    if (cartaWrapper) {
+        cartaWrapper.addEventListener('dblclick', siguienteMensaje);
+        cartaWrapper.style.cursor = 'pointer';
+        cartaWrapper.title = 'Haz doble clic para otro mensaje especial';
+    }
+    
+    // Mensaje de bienvenida elegante al cargar
+    window.addEventListener('load', () => {
+        // Aseguramos mostrar primer mensaje correctamente
+        indiceActual = 0;
+        actualizarCarta();
+        
+        // Generar decoración flotante (corazones y flores sutiles, sin perros)
+        generarFondoFlotante();
+        
+        // pequeña notificación de bienvenida
+        setTimeout(() => {
+            mostrarNotificacion("🌸 Haz clic en 'Nueva carta' o doble clic para leer más mensajes 🌸");
+        }, 700);
+    });
+    
+    // Función para elementos flotantes decorativos (solamente corazones y algunas flores, sin animales)
+    function generarFondoFlotante() {
+        const container = document.getElementById('floatingElements');
+        if (!container) return;
+        const elementos = ['❤️', '🌸', '🌷', '💐', '🌹', '✨', '💖'];
+        for (let i = 0; i < 35; i++) {
+            const el = document.createElement('div');
+            el.classList.add('bg-floating');
+            const randomElem = elementos[Math.floor(Math.random() * elementos.length)];
+            el.innerHTML = randomElem;
+            el.style.left = Math.random() * 100 + '%';
+            el.style.fontSize = (Math.random() * 24 + 12) + 'px';
+            el.style.animationDuration = (Math.random() * 14 + 9) + 's';
+            el.style.animationDelay = (Math.random() * 12) + 's';
+            el.style.opacity = Math.random() * 0.2 + 0.08;
+            container.appendChild(el);
+        }
+    }
+    
+    // También añadimos estilos extra para más suavidad
+    const styleExtra = document.createElement('style');
+    styleExtra.textContent = `
+        .btn-nuevo-mensaje i {
+            transition: transform 0.2s;
+        }
+        .btn-nuevo-mensaje:hover i {
+            transform: translateX(3px);
+        }
+        #cartaWrapper {
+            transition: transform 0.2s ease, box-shadow 0.2s;
+        }
+        #cartaWrapper:hover {
+            box-shadow: inset 0 1px 4px #ffe2ec, 0 12px 22px rgba(199, 59, 94, 0.08);
+        }
+    `;
+    document.head.appendChild(styleExtra);
+</script>
+</body>
+</html> 
